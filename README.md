@@ -1,20 +1,116 @@
 ## MediSecure_AI - Smart Insurance Assistant
-This project is an intelligent healthcare insurance information system designed to simplify patient record access and reporting. Built using Django and MongoDB Atlas, the platform enables users to search for patient details, ask contextual questions through an AI-assisted chatbot, and download personalized PDF policy summaries. The chatbot interprets queries like “What is the date of admission of Bobby?” and dynamically extracts answers from stored records.
+**MediSecure AI – Smart Healthcare Insurance Assistant**
 
-In addition to conversational access, the system generates visually formatted PDF reports, making insurance data easy to store and share. Using Django for backend logic, MongoDB for scalable storage, and ReportLab for document creation, the project highlights practical integration of AI-style query handling with cloud-based data management.
+MediSecure AI is a full-stack healthcare insurance assistant built using Django, MongoDB Atlas, and Hugging Face AI models.
+This project provides searchable patient insurance data, an AI chatbot for answering insurance questions, and auto-generated PDF reports.
 
-This application is ideal for healthcare support, insurance desk automation, academic learning, and building AI-enhanced data lookup portals.
+**Features**
 
-# Features
-Patient search interface
-AI-style chatbot for insurance questions
-Natural-language field extraction
-PDF insurance report generation
-Clean UI and interactive layout
+1. Patient Search (MongoDB Atlas)
 
-# Technologies Used
-Django Framework
-MongoDB Atlas
-Python (Backend Logic + Agents)
-ReportLab PDF Engine
-HTML/CSS/JS for UI
+Search patient by name
+
+View complete medical + insurance record
+
+Clean table UI
+
+Fully connected to cloud MongoDB Atlas
+
+2. AI Insurance Chatbot (FLAN-T5 Model)
+
+Answers insurance-related questions
+
+Extracts name & field from your question
+
+Looks up MongoDB for that patient
+
+Responds with exact value
+
+Falls back to AI answer if no match found
+
+**Example:**
+
+Q: What is the age of Leslie Terry?
+A: Leslie Terry is 62 years old.
+
+
+3. PDF Insurance Report Generator
+
+Creates a colorful insurance PDF
+
+Includes:
+
+Patient details
+
+Insurance provider
+
+Billing amount
+
+Insights section
+
+Styled using ReportLab
+
+4. CSV Upload → MongoDB
+
+Upload a CSV file
+
+Converts rows to JSON
+
+Inserts patient documents into MongoDB Atlas
+
+5. Modern Responsive UI
+
+Navigation bar
+
+Card-based layout
+
+ChatGPT-style chatbot UI
+
+Clean table for search results
+
+
+**Tech Stack**
+Layer	Technology
+Backend	Django 5 / Python 3.12
+Database	MongoDB Atlas
+AI Model	google/flan-t5-base (HuggingFace Inference API)
+PDF Engine	ReportLab
+Frontend	HTML5, CSS3
+Deployment	GitHub Codespaces (development)
+
+
+**Project Structure**
+
+insurance_app/
+│── core/
+│   ├── views.py
+│   ├── urls.py
+│   ├── agents.py
+│   ├── mongo.py
+│   ├── forms.py
+│   ├── utils/
+│   │    └── pdf_utils.py
+│   └── templates/core/
+│        ├── base.html
+│        ├── home.html
+│        ├── search.html
+│        ├── chatbot.html
+│── static/core/css/base.css
+│── insurance_project/
+│── manage.py
+
+Installation Instructions
+
+**Create Virtual Environment**
+python3 -m venv .venv
+source .venv/bin/activate      # Mac/Linux
+.venv\Scripts\activate         # Windows
+
+**Install All Requirements**
+pip install -r requirements.txt
+
+**Collect Static Files**
+python manage.py collectstatic
+
+**Run Development Server**
+python manage.py runserver
